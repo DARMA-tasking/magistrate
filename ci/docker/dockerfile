@@ -7,13 +7,6 @@ FROM --platform=${ARCH} ${BASE} AS build
 
 ARG IMAGE
 
-# VT needs the Clang 18 sanitizer runtime to link its executables.
-RUN if [ "$IMAGE" = "wf-amd64-ubuntu-24.04-clang-18-cpp" ]; then \
-        apt-get update && \
-        apt-get install -y --no-install-recommends libclang-rt-18-dev && \
-        rm -rf /var/lib/apt/lists/*; \
-    fi
-
 ARG GIT_BRANCH
 ARG CACHE_ID=${IMAGE}
 ARG CMAKE_BUILD_TYPE
